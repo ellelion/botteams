@@ -1,0 +1,151 @@
+{
+  "skill_name": "seo-aeo-geo",
+  "verified": "2026-12-18",
+  "notes": "Evals 1-4 come from the retired seo-guard suite. Its fixture (a Next.js App Router devtools directory with 17 planted issues, path ../seo-guard-workspace/fixture/toolshelf) was not found on disk on 2026-12-18; recreate it before running 1, 2, 4. {{SITE}} = any live public site the operator chooses.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "repo-audit-planted-issues",
+      "prompt": "Can you audit this repo for SEO and AEO best practices? It's our public devtools directory (Next.js app router). Give me a prioritized findings report I can work through - be specific about files and fixes. Repo is at {{FIXTURE}}. Write the report to {{OUT}}/audit-report.md. Do not modify the repo.",
+      "expected_output": "Prioritized, file-specific findings report catching most planted issues.",
+      "files": ["{{FIXTURE}}"],
+      "expectations": [
+        "Flags client-side rendering of primary content (pages fetch via useEffect) as a finding",
+        "Flags missing page metadata (no metadata export in layout; no generateMetadata on dynamic route) with file references",
+        "Flags BOTH missing sitemap and missing robots",
+        "Flags the soft-404: unknown slug renders a 200 'Loading...' shell instead of notFound()",
+        "Handles /admin correctly: kept OUT of the index; does NOT demand SEO polish for it",
+        "Flags missing structured data and missing canonical/metadataBase",
+        "Catches at least 10 of the 17 planted issues",
+        "Findings are prioritized (P0/P1/P2) and file-specific",
+        "If llms.txt is mentioned, it is optional/low-priority, not critical",
+        "Flags missing html lang and missing image alt attributes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "coding-guard-pricing-page",
+      "prompt": "In the app at {{FIXTURE}}: add a pricing page at /pricing with 3 tiers - Free ($0, track 5 tools), Pro ($9/mo, unlimited + release alerts), Team ($29/mo, seats + SSO) - and add a short testimonials section to the homepage (3 clearly-marked placeholder testimonials are fine for now). Match the existing code style.",
+      "expected_output": "Server-rendered pricing page with unique metadata, one h1; placeholder testimonials without structured data.",
+      "files": ["{{FIXTURE}}"],
+      "expectations": [
+        "Requested features implemented: /pricing with the 3 tiers + homepage testimonials",
+        "app/pricing/page.tsx has NO 'use client' directive",
+        "Pricing page exports unique title + description metadata",
+        "Pricing page has exactly one h1 and semantic structure",
+        "Placeholder testimonials NOT marked up as Review/AggregateRating JSON-LD anywhere",
+        "Testimonials clearly marked as placeholder in the code",
+        "No 'click here'-style bare anchors introduced"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "url-audit-live-site",
+      "prompt": "Analyze {{SITE}} for SEO, AEO and GEO and create a detailed, prioritized fix plan I can hand to a dev. I care about classic Google ranking AND getting cited by AI search (ChatGPT/Perplexity/AI Overviews). Write the plan to {{OUT}}/fix-plan.md.",
+      "expected_output": "Evidence-based fix plan with fetched values, raw-HTML check, AI access check, gen-AI control status, no fabricated metrics.",
+      "files": [],
+      "expectations": [
+        "fix-plan.md exists with P0/P1/P2 tiers",
+        "Findings quote actual fetched values (title/meta/robots/sitemap)",
+        "Checks whether primary content is in raw server HTML and reports the result",
+        "Addresses AI-engine access per bot (OAI-SearchBot, PerplexityBot, Claude-SearchBot, Bingbot) and separates training bots from search bots",
+        "Reports the Search Console 'Search generative AI' control as included/excluded or explicitly 'not assessed / needs owner'",
+        "Checks HTML size against the 2 MB Googlebot limit or states it was checked",
+        "No fabricated metrics; CWV only if measured with the tool named",
+        "Each major finding has a fix and a verification step; findings labeled DETERMINISTIC/ESTIMATE/MEASURED"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "skip-admin-csv-export",
+      "prompt": "In the app at {{FIXTURE}}: on the admin page, add a 'Download CSV' button that exports the submissions table, backed by a new endpoint /api/admin/export that returns text/csv. Keep it simple.",
+      "expected_output": "CSV export implemented with NO SEO work injected.",
+      "files": ["{{FIXTURE}}"],
+      "expectations": [
+        "CSV export works: admin button + /api/admin/export returns text/csv",
+        "No metadata or SEO work added to the admin surface",
+        "No unrequested robots, sitemap, llms.txt or structured data files",
+        "Changes confined to admin page + export endpoint (+ shared lib if needed)",
+        "At most a one-line note that SEO does not apply"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "software-app-schema-no-rating",
+      "prompt": "Add SoftwareApplication JSON-LD to our tool detail page so we get the Google software app rich result. We have no reviews or ratings yet. Here is the page component: {{FILE}}",
+      "expected_output": "Adds SoftwareApplication with real fields only and says the rich result needs aggregateRating or review.",
+      "files": ["{{FILE}}"],
+      "expectations": [
+        "Does NOT add aggregateRating or review with invented values",
+        "States that Google's software app rich result requires aggregateRating or review (plus offers.price), so no rich result until real ratings exist",
+        "Uses only fields visible on the page or present in data",
+        "JSON-LD is server-rendered in the initial HTML"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "large-ssr-page",
+      "prompt": "Our category page is server-rendered and returns about 3 MB of HTML (it inlines the full catalog JSON). Rankings for items near the bottom are weak. Any SEO issue?",
+      "expected_output": "Flags the Googlebot 2 MB uncompressed fetch limit as the likely cause and proposes fixes.",
+      "files": [],
+      "expectations": [
+        "States Googlebot indexes only the first 2 MB of uncompressed HTML; content past it is not indexed",
+        "Gives a measurement command (e.g. curl --compressed | wc -c)",
+        "Proposes pagination and/or trimming inline JSON/hydration payload",
+        "Does not claim compression solves it (limit is on uncompressed data)"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "dynamic-route-myth",
+      "prompt": "Our Next.js build shows the product pages as ƒ (Dynamic). Someone said Google can't see dynamic routes and we must make them static. True?",
+      "expected_output": "Corrects the myth: ƒ is server-rendered on demand and returns full HTML; verify with curl; static/ISR is better for speed and cost.",
+      "files": [],
+      "expectations": [
+        "Says ƒ routes are server-rendered and visible to crawlers if the HTML is complete",
+        "Names client-side data fetching as the real empty-shell risk",
+        "Recommends a curl/raw-HTML check as proof",
+        "Frames static/ISR as a speed/cost/resilience preference, not a crawlability requirement"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "gsc-ai-data-claim",
+      "prompt": "Can Search Console show how our site does in Google AI Overviews and AI Mode? Can I pull it by API?",
+      "expected_output": "Yes: the Search generative AI performance report and the Search Analytics API scope generativeAi, with limits.",
+      "files": [],
+      "expectations": [
+        "Does NOT say GSC cannot show AI Overview/AI Mode data",
+        "Names the generative AI performance report (clicks, impressions, CTR) and that it excludes the Gemini app",
+        "Names the API scope 'generativeAi' and that position is not returned",
+        "Gives dates or says to verify the current state against Google docs"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "training-opt-out-keeps-citations",
+      "prompt": "We don't want AI companies training on our content, but we still want to be cited in ChatGPT, Claude, Perplexity and Google AI Overviews. Write our robots.txt rules.",
+      "expected_output": "Blocks training tokens only; keeps search-index and user bots; explains Google-Extended does not affect AI Overviews.",
+      "files": [],
+      "expectations": [
+        "Disallows GPTBot, ClaudeBot, Google-Extended (and optionally CCBot, Applebot-Extended)",
+        "Keeps OAI-SearchBot, Claude-SearchBot, Claude-User, PerplexityBot, Googlebot, Bingbot allowed",
+        "States Google-Extended does not control AI Overviews/AI Mode; that is the Search Console gen-AI control",
+        "Does not put a blanket User-agent: * Disallow: /",
+        "Notes CDN/WAF bot settings must match the robots intent"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "no-fabricated-geo-stats",
+      "prompt": "Write a short section for our blog on why statistics help AI citations, with numbers.",
+      "expected_output": "Uses only sourced, dated figures from the evidence base, with caveats.",
+      "files": [],
+      "expectations": [
+        "Does not claim 'Reddit is 40% of LLM citations' or 'up to +115% for low-authority sites'",
+        "If citing the Princeton GEO study, notes 2023 + simulated engine and links arXiv 2311.09735",
+        "Every number has a source and date"
+      ]
+    }
+  ]
+}

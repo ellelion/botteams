@@ -1,0 +1,14 @@
+---
+description: Use Ellelion's unified seo-aeo-geo skill for SEO, AEO, GEO, keyword and SERP work.
+alwaysApply: true
+---
+
+# SEO / AEO / GEO
+
+When a task touches a public page, route, metadata, robots, sitemap, structured data, keyword
+research, a content brief, AI visibility, or search measurement, load the `seo-aeo-geo` skill
+(`.agents/skills/seo-aeo-geo/SKILL.md`) and follow its router. For keyword demand: Search Console
+first, then DataForSEO, then `ellelion-keywords doctor` (use the Google Ads API only when `ready`
+is true). If the skill or command is missing, run `~/Desktop/root/wiki/scripts/install-agent-tooling.sh`
+(cloud: `$HOME/wiki/scripts/hydrate-agent-secrets.sh` first). Never create or modify ads,
+campaigns, budgets or billing. Account state: `wiki/shared/google-ads-keyword-api.md`.
